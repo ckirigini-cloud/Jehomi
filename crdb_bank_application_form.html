@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JEHOMI Virus Simulator</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #080d18;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #101a2b;
+    padding: 25px;
+    text-align: center;
+    border-bottom: 2px solid #00ff99;
+}
+
+h1 {
+    color: #00ff99;
+    letter-spacing: 3px;
+}
+
+.container {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.panel {
+    background: #111c2e;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #263750;
+    margin-bottom: 20px;
+}
+
+.status {
+    text-align: center;
+    color: #00ff99;
+    font-size: 20px;
+}
+
+.warning {
+    text-align: center;
+    color: #ff4444;
+    font-weight: bold;
+}
+
+.progress {
+    height: 20px;
+    background: #263750;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.bar {
+    height: 100%;
+    width: 0%;
+    background: #00ff99;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #00ff99;
+    color: black;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00cc77;
+}
+
+.report {
+    background: black;
+    color: #00ff99;
+    padding: 15px;
+    border-radius: 8px;
+    font-family: monospace;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    color: #718096;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>JEHOMI CYBER</h1>
+    <p>Fake Virus Simulation</p>
+</header>
+
+<div class="container">
+
+    <div class="panel">
+        <h2>Security Dashboard</h2>
+
+        <p class="status" id="status">
+            System Status: Protected
+        </p>
+
+        <p class="warning">
+            SIMULATION MODE ONLY
+        </p>
+
+        <p>
+            This is a harmless visual demonstration.
+            It does not infect or damage your computer.
+        </p>
+
+        <button onclick="startSimulation()">
+            START SIMULATION
+        </button>
+
+        <div class="progress">
+            <div class="bar" id="bar"></div>
+        </div>
+
+        <p id="percentage" class="status">0%</p>
+    </div>
+
+    <div class="panel">
+        <h2>Simulation Report</h2>
+
+        <div class="report" id="report">
+            Waiting for simulation...
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    JEHOMI Cyber Security
+</footer>
+
+<script>
+function startSimulation() {
+    let progress = 0;
+
+    const bar = document.getElementById("bar");
+    const percentage = document.getElementById("percentage");
+    const status = document.getElementById("status");
+    const report = document.getElementById("report");
+
+    bar.style.width = "0%";
+    report.innerHTML = "";
+    status.innerHTML = "System Status: Simulating...";
+    status.style.color = "yellow";
+
+    const messages = [
+        "Starting simulated scan...",
+        "Checking fictional system data...",
+        "Analyzing simulated threats...",
+        "Checking security demonstration...",
+        "No real files accessed.",
+        "No malware installed.",
+        "Simulation completed safely."
+    ];
+
+    const timer = setInterval(function() {
+        progress++;
+
+        bar.style.width = progress + "%";
+        percentage.innerHTML = progress + "%";
+
+        if (progress % 15 === 0) {
+            let index = Math.floor(
+                Math.random() * messages.length
+            );
+
+            report.innerHTML +=
+                messages[index] + "<br>";
+        }
+
+        if (progress >= 100) {
+            clearInterval(timer);
+
+            status.innerHTML =
+                "System Status: Protected";
+
+            status.style.color = "#00ff99";
+
+            report.innerHTML +=
+                "<br>SIMULATION FINISHED SAFELY";
+        }
+    }, 50);
+}
+</script>
+
+</body>
+</html>
